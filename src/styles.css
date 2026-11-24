@@ -349,8 +349,19 @@ html{scroll-padding-top:96px}
   to { box-shadow: 0 0 12px rgba(85,230,208,.18); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chart-line { animation: drawPulse 4.8s ease-in-out infinite alternate !important; }
-  .pulse-bars span { animation: barWave 2.8s ease-in-out infinite alternate !important; }
-  .pulse-live-dot { animation: livePulse 2.4s ease-in-out infinite !important; }
+  .chart-line { animation: drawPulse 2.4s ease-in-out infinite alternate !important; }
+  .pulse-bars span { animation: barWave 1.5s ease-in-out infinite alternate !important; }
   .skill-card, .skill-pills .pill.has { animation-duration: 6s !important; animation-iteration-count: infinite !important; }
+}
+
+/* Keep the ticker moving and make the chart motion easy to notice. */
+.marquee-track { animation: scroll 24s linear infinite !important; }
+.chart-line { animation-duration: 2.4s; }
+.pulse-bars { height: 100px; }
+.pulse-bars span { animation-duration: 1.5s; }
+@media (max-width: 650px) {
+  .pulse-bars { height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: scroll 24s linear infinite !important; }
 }
